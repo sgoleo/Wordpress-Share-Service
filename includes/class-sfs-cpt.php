@@ -188,25 +188,8 @@ class CPT {
 		echo '<p><label><strong>' . esc_html__( 'Update Log:', 'sgoplus-file-share' ) . '</strong></label><br>';
 		echo '<textarea name="sfs_update_log" style="width:100%; height:100px;">' . esc_textarea( $update_log ) . '</textarea></p>';
 
-		// Simple Script for Media Uploader
-		?>
-		<script>
-		jQuery(document).ready(function($){
-			$('#sfs_upload_btn').click(function(e) {
-				e.preventDefault();
-				var image = wp.media({ 
-					title: 'Upload File',
-					multiple: false
-				}).open()
-				.on('select', function(e){
-					var uploaded_image = image.state().get('selection').first();
-					var file_url = uploaded_image.toJSON().url;
-					$('#sfs_file_url').val(file_url);
-				});
-			});
-		});
-		</script>
 		<?php
+	}
 	}
 
 	public function save_meta_data( $post_id ) {

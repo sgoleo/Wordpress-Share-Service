@@ -155,7 +155,9 @@ class Downloader {
 			header( 'X-Sendfile: ' . $file_path );
 			exit;
 		} elseif ( $accel_mode === 'x_accel' || $accel_mode === 'x_litespeed' ) {
-			$relative_path = str_replace( trailingslashit( str_replace( '\\', '/', ABSPATH ) ), '/', str_replace( '\\', '/', $file_path ) );
+			// Correctly determine relative URI without relying on hardcoded ABSPATH physical paths
+			$file_uri = str_replace( home_url(), '', $file_url );
+			$relative_path = '/' . ltrim( $file_uri, '/' );
 			if ( $accel_mode === 'x_litespeed' ) {
 				header( 'X-LiteSpeed-Location: ' . $relative_path );
 			} else {
@@ -221,7 +223,7 @@ class Downloader {
 		$norm_url = str_replace( array( 'http://', 'https://' ), '//', $url );
 		$norm_base_url = str_replace( array( 'http://', 'https://' ), '//', $base_url );
 		if ( strpos( $norm_url, $norm_base_url ) === 0 ) {
-			return str_replace( $norm_base_url, $base_path, $norm_url );
+			return wp_normalize_path( str_replace( $norm_base_url, $base_path, $norm_url ) );
 		}
 		$attachment_id = attachment_url_to_postid( $url );
 		if ( $attachment_id ) {
@@ -231,7 +233,8 @@ class Downloader {
 		$norm_content_url = str_replace( array( 'http://', 'https://' ), '//', $content_url );
 		if ( strpos( $norm_url, $norm_content_url ) === 0 ) {
 			$rel_path = str_replace( $norm_content_url, '', $norm_url );
-			return WP_CONTENT_DIR . $rel_path;
+			// Use WP_CONTENT_DIR for dynamic content location handling, but normalize for consistency
+			return wp_normalize_path( WP_CONTENT_DIR . $rel_path );
 		}
 		return false;
 	}
