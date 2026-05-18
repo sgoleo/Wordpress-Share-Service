@@ -136,13 +136,26 @@ class CPT {
 		echo '</div>';
 
 		echo '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">';
-			echo '<div><label><strong>' . esc_html__( 'File Upload:', 'sgoplus-file-share' ) . '</strong></label><br>';
-			echo '<input type="text" id="sgoplus_fs_file_url" name="sgoplus_fs_file_url" value="' . esc_attr( $file_url ) . '" style="width:70%;" /> ';
-			echo '<button type="button" class="button" id="sgoplus_fs_upload_btn">' . esc_html__( 'Select', 'sgoplus-file-share' ) . '</button></div>';
+			echo '<div><label><strong>' . esc_html__( 'File Upload / Selection:', 'sgoplus-file-share' ) . '</strong></label><br>';
+			echo '<div id="sgoplus-fs-file-selector-container" style="margin-top: 10px;">';
+				$attachment_id = get_post_meta( $post->ID, '_sgoplus_fs_attachment_id', true );
+				$filename = $attachment_id ? basename( get_attached_file( $attachment_id ) ) : '';
+				
+				echo '<div id="sgoplus-fs-selected-file-info" style="' . ( $file_url ? 'display: block;' : 'display: none;' ) . ' margin-bottom: 10px; padding: 10px; background: #f9f9f9; border: 1px dashed #ccc; border-radius: 4px;">';
+					echo '<span class="dashicons dashicons-media-default" style="vertical-align: middle; margin-right: 5px;"></span>';
+					echo '<span id="sgoplus-fs-filename" style="font-weight: 600;">' . esc_html( $filename ?: basename( $file_url ) ) . '</span>';
+					echo ' <a href="#" id="sgoplus_fs_clear_btn" style="color: #d63031; text-decoration: none; margin-left: 10px; font-size: 0.9em;">[' . esc_html__( 'Clear', 'sgoplus-file-share' ) . ']</a>';
+				echo '</div>';
+
+				echo '<input type="hidden" id="sgoplus_fs_file_url" name="sgoplus_fs_file_url" value="' . esc_attr( $file_url ) . '" />';
+				echo '<input type="hidden" id="sgoplus_fs_attachment_id" name="sgoplus_fs_attachment_id" value="' . esc_attr( $attachment_id ) . '" />';
+				echo '<button type="button" class="button button-secondary" id="sgoplus_fs_upload_btn">' . ( $file_url ? esc_html__( 'Change File', 'sgoplus-file-share' ) : esc_html__( 'Select or Upload File', 'sgoplus-file-share' ) ) . '</button>';
+				echo '<p class="description">' . esc_html__( 'Choose a file from the Media Library or upload a new one.', 'sgoplus-file-share' ) . '</p>';
+			echo '</div></div>';
 			
-			echo '<div><label><strong>' . esc_html__( 'Password:', 'sgoplus-file-share' ) . '</strong>' . esc_html( $has_password ) . '</label><br>';
-			echo '<div style="display:flex; gap:10px; align-items:center;">';
-			echo '<input type="password" name="sgoplus_fs_password" value="" placeholder="' . esc_attr__( 'Set new password', 'sgoplus-file-share' ) . '" style="flex:1;" />';
+			echo '<div><label><strong>' . esc_html__( 'Password Protection:', 'sgoplus-file-share' ) . '</strong>' . esc_html( $has_password ) . '</label><br>';
+			echo '<div style="display:flex; gap:10px; align-items:center; margin-top: 10px;">';
+			echo '<input type="password" name="sgoplus_fs_password" value="" placeholder="' . esc_attr__( 'Set new password', 'sgoplus-file-share' ) . '" style="flex:1; height: 30px;" />';
 			if ( get_post_meta( $post->ID, '_sgoplus_fs_password', true ) ) {
 				echo '<label style="color:#d63031; font-weight:600; cursor:pointer;"><input type="checkbox" name="sgoplus_fs_clear_password" value="1" /> ' . esc_html__( 'Clear', 'sgoplus-file-share' ) . '</label>';
 			}
@@ -205,7 +218,12 @@ class CPT {
 
 		// Save File URL
 		if ( isset( $_POST['sgoplus_fs_file_url'] ) ) {
-			update_post_meta( $post_id, '_sgoplus_fs_file_url', sanitize_text_field( wp_unslash( $_POST['sgoplus_fs_file_url'] ) ) );
+			update_post_meta( $post_id, '_sgoplus_fs_file_url', esc_url_raw( wp_unslash( $_POST['sgoplus_fs_file_url'] ) ) );
+		}
+
+		// Save Attachment ID
+		if ( isset( $_POST['sgoplus_fs_attachment_id'] ) ) {
+			update_post_meta( $post_id, '_sgoplus_fs_attachment_id', sanitize_text_field( wp_unslash( $_POST['sgoplus_fs_attachment_id'] ) ) );
 		}
 
 		// Save Update Log

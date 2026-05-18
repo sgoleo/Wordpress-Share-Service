@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // Define constants (outside any namespace, so they are truly global).
 define( 'SGOPLUS_FS_VERSION', '1.2.3' );
-define( 'SGOPLUS_FS_PATH', plugin_dir_path( __FILE__ ) );
+define( 'SGOPLUS_FS_PATH', wp_normalize_path( plugin_dir_path( __FILE__ ) ) );
 define( 'SGOPLUS_FS_URL', plugin_dir_url( __FILE__ ) );
 
 // Include required classes.

@@ -81,12 +81,14 @@ class Downloader {
 		}
 
 		// Get File Info
+		$attachment_id = get_post_meta( $post_id, '_sgoplus_fs_attachment_id', true );
 		$file_url = get_post_meta( $post_id, '_sgoplus_fs_file_url', true );
-		if ( ! $file_url ) {
+		
+		if ( ! $file_url && ! $attachment_id ) {
 			wp_die( esc_html__( 'No file associated with this record.', 'sgoplus-file-share' ) );
 		}
 
-		$file_path = $this->url_to_path( $file_url );
+		$file_path = $this->url_to_path( $file_url, $attachment_id );
 		if ( ! $file_path || ! file_exists( $file_path ) ) {
 			wp_die( esc_html__( 'Error: The requested file could not be found on the server.', 'sgoplus-file-share' ) );
 		}
@@ -151,14 +153,14 @@ class Downloader {
 		header( 'Cache-Control: must-revalidate, post-check=0, pre-check=0' );
 		header( 'Pragma: public' );
 
-		if ( $accel_mode === 'x_sendfile' ) {
+		if ( $accel_mode === 'sgoplus_fs_sendfile' ) {
 			header( 'X-Sendfile: ' . $file_path );
 			exit;
-		} elseif ( $accel_mode === 'x_accel' || $accel_mode === 'x_litespeed' ) {
+		} elseif ( $accel_mode === 'sgoplus_fs_accel' || $accel_mode === 'sgoplus_fs_litespeed' ) {
 			// Correctly determine relative URI without relying on hardcoded ABSPATH physical paths
 			$file_uri = str_replace( home_url(), '', $file_url );
 			$relative_path = '/' . ltrim( $file_uri, '/' );
-			if ( $accel_mode === 'x_litespeed' ) {
+			if ( $accel_mode === 'sgoplus_fs_litespeed' ) {
 				header( 'X-LiteSpeed-Location: ' . $relative_path );
 			} else {
 				header( 'X-Accel-Redirect: ' . $relative_path );
@@ -216,7 +218,15 @@ class Downloader {
 		);
 	}
 
-	private function url_to_path( $url ) {
+	private function url_to_path( $url, $attachment_id = 0 ) {
+		// Priority 1: Use Attachment ID (Most stable and fastest)
+		if ( ! empty( $attachment_id ) ) {
+			$path = get_attached_file( $attachment_id );
+			if ( $path && file_exists( $path ) ) {
+				return $path;
+			}
+		}
+
 		$upload_dir = wp_upload_dir();
 		$base_url = $upload_dir['baseurl'];
 		$base_path = $upload_dir['basedir'];

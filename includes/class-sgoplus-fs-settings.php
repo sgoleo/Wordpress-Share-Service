@@ -15,15 +15,21 @@ class Settings {
 	}
 
 	public function enqueue_admin_assets( $hook ) {
-		// Only load on our plugin pages
-		if ( strpos( $hook, 'sgoplus-fs-' ) === false && strpos( $hook, 'sgoplus_fs_file' ) === false ) {
+		$screen = get_current_screen();
+		
+		// Load styles and scripts on our plugin settings pages and CPT pages
+		$is_plugin_settings = ( $screen && strpos( $screen->id, 'sgoplus-fs-' ) !== false );
+		$is_cpt_page = ( $screen && $screen->post_type === 'sgoplus_fs_file' );
+
+		if ( ! $is_plugin_settings && ! $is_cpt_page ) {
 			return;
 		}
 
 		wp_enqueue_style( 'sgoplus-fs-admin-style', SGOPLUS_FS_URL . 'assets/sgoplus-fs-admin.css', array(), SGOPLUS_FS_VERSION );
 		wp_enqueue_script( 'sgoplus-fs-admin-script', SGOPLUS_FS_URL . 'assets/sgoplus-fs-admin.js', array( 'jquery' ), SGOPLUS_FS_VERSION, true );
 		
-		if ( $hook === 'post.php' || $hook === 'post-new.php' ) {
+		// Enqueue WordPress Media Library for the CPT edit page
+		if ( $is_cpt_page && ( $hook === 'post.php' || $hook === 'post-new.php' ) ) {
 			wp_enqueue_media();
 		}
 	}
@@ -223,7 +229,7 @@ class Settings {
 										<p style="margin-bottom: 0; color: #444;"><?php esc_html_e( 'Upgrade to unlock advanced download analytics, role-based access control, and automated notifications.', 'sgoplus-file-share' ); ?></p>
 									</div>
 									<div style="text-align: right;">
-										<a href="https://sgoplus.one/file-share-service/" target="_blank" class="button button-primary" style="background: #6c5ce7; border-color: #6c5ce7; padding: 10px 25px; height: auto; font-weight: 600; border-radius: 8px; font-size: 1.1em; transition: all 0.2s;"><?php esc_html_e( 'Get PRO Version', 'sgoplus-file-share' ); ?></a>
+										<a href="https://sgoplus.one/siteservices/wp-file-share/" target="_blank" class="button button-primary" style="background: #6c5ce7; border-color: #6c5ce7; padding: 10px 25px; height: auto; font-weight: 600; border-radius: 8px; font-size: 1.1em; transition: all 0.2s;"><?php esc_html_e( 'Get PRO Version', 'sgoplus-file-share' ); ?></a>
 									</div>
 								</div>
 							</div>
