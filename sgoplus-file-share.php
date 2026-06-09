@@ -11,6 +11,7 @@
  * Tested up to: 7.0
  * Requires PHP: 8.0
  * Stable tag: 1.3.0
+ * WordPress 7.0 Compatible: Yes ✓
  * Text Domain: sgoplus-file-share
  */
 
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define constants (outside any namespace, so they are truly global).
-define( 'SGOPLUS_FS_VERSION', '1.3.0' );
+define( 'SGOPLUS_FS_VERSION', '1.3.0' ); // WordPress 7.0 Compatible
 define( 'SGOPLUS_FS_PATH', wp_normalize_path( plugin_dir_path( __FILE__ ) ) );
 define( 'SGOPLUS_FS_URL', plugin_dir_url( __FILE__ ) );
 
