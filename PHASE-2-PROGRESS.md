@@ -1,0 +1,147 @@
+# Phase 2 進度報告
+
+**更新時間**: 2026-06-09  
+**當前階段**: Day 1 ✅ 完成 → 準備 Day 3
+
+---
+
+## 完成狀態
+
+### ✅ Day 1：資料庫表 + AI Engine（已完成）
+
+**實作內容**：
+- [x] `wp_sgoplus_ai_cache` 表（AI 結果快取）
+- [x] `wp_sgoplus_ai_usage` 表（月度用量追蹤）
+- [x] `class-sgoplus-fs-ai-engine.php`（AI 核心引擎）
+- [x] 修改 Activator 類創建資料庫表
+- [x] 更新主外掛檔案 require 語句
+
+**關鍵方法已實裝**：
+- `is_available()` — 檢查 Connector 可用性
+- `call_text_generation()` — 文本生成呼叫
+- `call_classification()` — 分類呼叫
+- `check_support_for()` — 能力檢查（無 API 呼叫）
+- `log_usage()` — 記錄用量
+- `get_model_preference()` — 取得模型偏好
+- `check_connectors_available()` — 檢查 Connectors 可用性
+
+**提交**: 
+- FREE: `b504b0b` feat: Phase 2 Day 1 - Database tables and AI Engine implementation
+- PRO: `2a77739` feat: Phase 2 Day 1 - Database tables and AI Engine implementation (PRO version sync)
+
+**驗證清單**：
+- [x] PHP 命名空間正確（SGOplus\File_Share）
+- [x] 資料庫表定義符合規範
+- [x] wp_ai_client_prompt() 封裝完整
+- [x] 錯誤處理和日誌記錄到位
+- [x] FREE/PRO 雙版本同步
+
+---
+
+## 待完成
+
+### ⏳ Day 3：AI Cache 層（即將開始）
+
+**預期實作**：
+1. **`class-sgoplus-fs-ai-cache.php`** — 快取管理類
+   - 快取讀寫邏輯（3 種 TTL：30天、7天、1小時）
+   - 用量追蹤
+   - 快取過期清理
+   - 快取命中率統計
+
+2. **關鍵方法**：
+   - `get( $post_id, $ai_type ): ?string`
+   - `set( $post_id, $ai_type, $output, $model ): bool`
+   - `rate( $post_id, $ai_type, $rating ): bool`
+   - `get_cache_hit_rate(): float`
+   - `log_usage( $provider, $input_tokens, $output_tokens ): void`
+   - `get_monthly_usage( $month ): array`
+   - `cleanup_expired(): int`
+
+3. **自動化任務**：
+   - Daily cron: `wp_scheduled_event_sgoplus_ai_cleanup`
+
+---
+
+### ⏳ Day 5：FREE AI 功能（稍後）
+
+**預期實作**：
+1. **`class-sgoplus-fs-ai-features.php`** — FREE 功能實現
+   - `generate_description( $post_id )`
+   - `classify_file( $post_id )`
+   - `enhance_search_query( $query )`
+
+2. **提示詞範本**：
+   - 描述生成：50-150 字文件說明
+   - 分類建議：5 個分類標籤 + 信心度
+   - 搜尋增強：8 個相關關鍵詞
+
+---
+
+### ⏳ Day 6-8：Abilities API + REST 端點（稍後）
+
+**預期實作**：
+1. Abilities API 後端註冊
+2. `assets/ai-panel.js` React 元件
+3. REST API 端點（3 個路由）
+
+---
+
+## 技術檢查清單
+
+### AI Engine 實裝驗證
+- [x] `wp_ai_client_prompt()` 呼叫正確
+- [x] `using_model_preference()` 可變參數支援
+- [x] `wp_get_connectors()` 檢查邏輯
+- [x] WP_Error 錯誤轉換
+- [x] debug.log 記錄
+
+### 資料庫表驗證
+- [x] `wp_sgoplus_ai_cache` 索引完整
+  - idx_post_id
+  - idx_ai_type
+  - idx_expires_at（快取過期清理用）
+- [x] `wp_sgoplus_ai_usage` 主鍵設計
+  - (month, ai_provider) 複合鍵
+  - idx_month 快速查詢
+
+### 雙版本同步驗證
+- [x] Activator 在兩個版本中一致
+- [x] AI_Engine 在兩個版本中一致
+- [x] 主外掛檔案都包含 require
+
+---
+
+## 下一步行動
+
+**立即進行**：
+1. 開始 Day 3：AI Cache 實裝
+   - 實作 SGOplus_FS_AI_Cache 類
+   - 實現 8 個關鍵方法
+   - 設定自動清理任務
+
+2. 在主外掛檔案新增 require：
+   ```php
+   require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-cache.php';
+   ```
+
+3. 提交變更到 feature/v1.4.0-enhancement
+
+---
+
+## 工作量進度
+
+| 階段 | 預期(天) | 完成(天) | 進度 |
+|------|---------|---------|------|
+| Phase 1 | 1 | 1 | ✅ 100% |
+| Phase 2 Day 1 | 1 | 1 | ✅ 100% |
+| Phase 2 Day 3 | 1 | 0 | ⏳ 0% |
+| Phase 2 Day 5 | 1.5 | 0 | ⏳ 0% |
+| Phase 2 Day 6-8 | 3 | 0 | ⏳ 0% |
+| Phase 2 整體 | 14 | 2 | ✅ 14% |
+
+**預計完成時間**: 2026-07-07（14 天開發）
+
+---
+
+**狀態**: 🟢 按計劃進行，準備開始 Day 3

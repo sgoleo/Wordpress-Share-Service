@@ -33,6 +33,7 @@ require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-settings.php';
 
 // AI Features (v1.4.0+)
 require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-engine.php';
+require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-cache.php';
 
 /**
  * Global Helper: Check if PRO license is active.
@@ -66,4 +67,15 @@ function sgoplus_fs_init() {
 	new SGOplus\File_Share\Shortcode();
 	new SGOplus\File_Share\Downloader();
 	new SGOplus\File_Share\Settings();
+}
+
+/**
+ * AI Cache Cleanup — scheduled daily task.
+ * Removes expired AI cache entries.
+ */
+add_action( 'sgoplus_ai_cleanup_expired_cache', 'sgoplus_fs_cleanup_ai_cache' );
+
+function sgoplus_fs_cleanup_ai_cache() {
+	$cache = new SGOplus\File_Share\AI_Cache();
+	$cache->cleanup_expired();
 }

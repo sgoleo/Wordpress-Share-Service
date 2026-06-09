@@ -15,6 +15,15 @@ class Activator {
 
 		// Create AI cache and usage tables
 		self::create_tables();
+
+		// Schedule AI cache cleanup task
+		self::schedule_cleanup_task();
+	}
+
+	private static function schedule_cleanup_task() {
+		if ( ! wp_next_scheduled( 'sgoplus_ai_cleanup_expired_cache' ) ) {
+			wp_schedule_event( time(), 'daily', 'sgoplus_ai_cleanup_expired_cache' );
+		}
 	}
 
 	private static function create_tables() {
