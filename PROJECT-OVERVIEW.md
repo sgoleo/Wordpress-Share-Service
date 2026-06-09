@@ -35,43 +35,57 @@
 
 ---
 
-### 📅 v1.4.0 - API Integration Powerhouse
-**状态**: 规划中  
-**发布目标**: 2026-08-01  
-**开发周期**: 6-8 周  
-**预期工作量**: 40-50 小时
+### 🤖 v1.4.0 - AI-Powered File Management
+**状态**: 详细规划完成，准备启动  
+**发布目标**: 2026-09-01  
+**开发周期**: 8-10 周  
+**预期工作量**: 60-80 小时  
+**团队规模**: 2-3 开发者
 
 **核心功能** 🌟:
 
-1. **DataViews API 集成** 🔴 高优先级
+1. **AI 基础建设** 🔴 最高优先级 (FREE + PRO)
+   - WordPress 7.0 WP AI Client 集成
+   - AI 文件描述和分类（FREE）
+   - 智能搜索增强（FREE）
+   - 高级内容分析（PRO）
+   - 智能权限建议（PRO）
+   - 内容安全检测（PRO）
+   - 预计: 20 天
+
+2. **DataViews API 集成** 🔴 高优先级
    - 现代化的文件列表界面
    - 高级过滤和排序
-   - PRO 日志可视化
+   - PRO 日志和分析视图
    - 预计: 10 天
 
-2. **Interactivity API 优化** 🟠 中优先级
+3. **Interactivity API 优化** 🟠 中优先级
    - 改进前端交互
    - 实时反馈
+   - AI 建议 UI
    - 动画过渡
    - 预计: 8 天
 
-3. **Admin UI 现代化** 🟠 中优先级
+4. **Admin UI 现代化** 🟠 中优先级
    - 新的 WordPress 7.0 设计
+   - AI 功能集成到界面
    - 改进的元框和表单
-   - 视觉增强
    - 预计: 8 天
 
-4. **PRO 功能增强** 🟡 低优先级 (可选)
+5. **PRO 专属功能** 🟠 中优先级
    - 高级分析仪表板
-   - 批量操作
-   - REST API 扩展
-   - 预计: 9 天
+   - 批量操作工具
+   - 高级 REST API
+   - 报表和数据导出
+   - 预计: 15 天
 
 **技术栈**:
+- WordPress 7.0 WP AI Client（核心）
+- 支持多个 AI 提供商（OpenAI, Anthropic, Google 等）
 - WordPress 7.0 DataViews API
 - WordPress 7.0 Interactivity API
-- Field API 集成
-- REST API 扩展
+- 高级缓存和性能优化
+- REST API 扩展（PRO）
 
 ---
 
@@ -99,8 +113,10 @@
 │   └── default-avatar.png
 │
 └── 📁 docs/
-    ├── V1.4.0-DEVELOPMENT-PLAN.md     ⭐ 当前开发计划
+    ├── V1.4.0-DEVELOPMENT-PLAN.md     ⭐ v1.4.0 开发计划
+    ├── V1.4.0-AI-FEATURES.md          ⭐ v1.4.0 AI 功能规范
     ├── WP7.0-OFFICIAL-GUIDE-ANALYSIS.md
+    ├── DUAL-VERSION-STRATEGY.md
     ├── README.md
     └── WP_RULES.md
 ```
@@ -146,12 +162,15 @@ v1.3.0 总进度: ▓▓▓▓▓▓▓▓░░░░░░░░░░░░ 7
 ### v1.4.0 进度
 ```
 计划制定:        ████████████████████ 100% ✅
+AI 规范设计:     ████████████████████ 100% ✅
 开发准备:        ░░░░░░░░░░░░░░░░░░░░   0%
-核心开发:        ░░░░░░░░░░░░░░░░░░░░   0%
-测试和优化:      ░░░░░░░░░░░░░░░░░░░░   0%
-发布准备:        ░░░░░░░░░░░░░░░░░░░░   0%
+Phase 1 (研究):  ░░░░░░░░░░░░░░░░░░░░   0%
+Phase 2 (AI开发):░░░░░░░░░░░░░░░░░░░░   0%
+Phase 3 (功能):  ░░░░░░░░░░░░░░░░░░░░   0%
+Phase 4 (优化):  ░░░░░░░░░░░░░░░░░░░░   0%
+Phase 5 (文档):  ░░░░░░░░░░░░░░░░░░░░   0%
 
-v1.4.0 总进度: ▓░░░░░░░░░░░░░░░░░░░░ 20%
+v1.4.0 总进度: ▓▓░░░░░░░░░░░░░░░░░░░░ 25%
 ```
 
 ---
@@ -164,8 +183,14 @@ v1.4.0 总进度: ▓░░░░░░░░░░░░░░░░░░░�
 - 📖 [Interactivity API](https://developer.wordpress.org/plugins/interactivity/)
 
 ### 项目文档
-- 📄 **V1.4.0-DEVELOPMENT-PLAN.md** - 详细开发计划
-- 📄 **WP7.0-OFFICIAL-GUIDE-ANALYSIS.md** - 兼容性分析
+
+#### v1.4.0 规划
+- 📄 **V1.4.0-DEVELOPMENT-PLAN.md** - 详细开发计划和里程碑
+- 📄 **V1.4.0-AI-FEATURES.md** - AI 功能详细规范和实现指南
+- 📄 **DUAL-VERSION-STRATEGY.md** - FREE/PRO 版本策略
+
+#### 基础文档
+- 📄 **WP7.0-OFFICIAL-GUIDE-ANALYSIS.md** - WordPress 7.0 兼容性分析
 - 📄 **WP_RULES.md** - 开发规则
 - 📄 **README.md** - 项目说明
 
@@ -175,26 +200,41 @@ v1.4.0 总进度: ▓░░░░░░░░░░░░░░░░░░░�
 
 ### 立即可以做
 
-#### 1. 审查 v1.4.0 计划
+#### 1. 审查 v1.4.0 完整计划
 ```bash
-cat V1.4.0-DEVELOPMENT-PLAN.md | less
+cat V1.4.0-DEVELOPMENT-PLAN.md
+cat V1.4.0-AI-FEATURES.md
 ```
 
-#### 2. 创建 v1.4.0 开发分支
+#### 2. 研究 WordPress 7.0 WP AI Client
+- 学习 WP AI Client 架构
+- 学习支持的 AI 提供商
+- 设计我们的 AI 驱动程序接口
+
+#### 3. 创建 v1.4.0 开发分支
 ```bash
 git checkout -b feature/v1.4.0-enhancement
 ```
 
-#### 3. 启动 Phase 1: 研究和规划
-- 学习 DataViews API
-- 学习 Interactivity API
-- 设计实现方案
-- 创建原型
+#### 4. 启动 Phase 1: 准备和研究 (1.5 周)
+- [ ] 深入学习 WP AI Client 和可插拔架构
+- [ ] 学习 DataViews 和 Interactivity API
+- [ ] 设计 AI 引擎架构
+- [ ] 设计 FREE/PRO 功能分割
+- [ ] 创建 AI 原型和 POC
+- [ ] 评估 AI 提供商成本和集成难度
 
-#### 4. 开始核心开发 (Phase 2)
-- 实现 DataViews 集成
-- 实现 Interactivity 优化
-- 更新 Admin UI
+#### 5. Phase 2: AI 基础建设开发 (2.5 周)
+- [ ] 实现 AI 引擎核心类
+- [ ] 实现 AI 提供商适配器
+- [ ] 实现 FREE 版本 AI 功能
+- [ ] 实现 PRO 版本 AI 功能
+- [ ] AI 缓存和性能优化
+
+#### 6. Phase 3-5: 持续开发
+- 核心功能实现
+- 集成和优化
+- 文档编写和发布准备
 
 ---
 
@@ -245,31 +285,48 @@ main                           # 稳定发布分支
 ## 📈 版本规划
 
 ```
-v1.3.0 (2026-06-15)
-├── WordPress 7.0 兼容性
+v1.3.0 (2026-06-09) ✅ 已发布
+├── WordPress 7.0 完全兼容
 ├── Admin UI 优化
 ├── 性能改进
 └── 安全增强
 
-v1.4.0 (2026-08-01)
-├── DataViews API 集成
-├── Interactivity API 优化
-├── Admin UI 现代化
-└── PRO 功能增强 (可选)
+v1.4.0 (2026-09-01) 🤖 AI 时代开启
+├── 🔴 AI 基础建设 (WP AI Client 集成)
+│   ├── FREE: 文件描述、自动分类、搜索增强
+│   └── PRO: 内容分析、权限建议、安全检测
+├── DataViews API 集成 (日志分析、高级过滤)
+├── Interactivity API 优化 (实时反馈)
+├── Admin UI 现代化 (WordPress 7.0 设计)
+└── PRO 专属功能 (分析仪表板、API、报表)
 
-v1.5.0 (2026-10-01)
-├── AI 功能集成
-├── 分析仪表板
-└── 高级 API
+v1.5.0 (2026-11-01) 📊 AI 高级功能
+├── AI 功能高级扩展（多语言、自定义模型）
+├── 分析仪表板增强
+├── 第三方集成 (Zapier, IFTTT)
+└── 移动应用 API
 
-v1.6.0 (2026-12-01)
+v1.6.0 (2027-01-01) 🚀 企业级功能
 ├── 块编辑器支持
-├── 移动应用 API
-└── 云同步功能
+├── 移动应用原生支持
+├── 云同步功能
+└── 企业部署工具
+
+v2.0.0 (2027-06-01) 🌟 重大升级
+├── 文件管理系统重构
+├── AI 工作流自动化
+└── 企业级功能和集成
 ```
 
 ---
 
-**项目状态**: 🚀 积极开发中  
+**项目状态**: 🤖 v1.3.0 完成，v1.4.0 AI 规划已完成，准备启动开发  
 **最后更新**: 2026-06-09  
+**关键里程碑**:
+- ✅ v1.3.0 发布: 2026-06-09
+- 📅 v1.4.0 Phase 1 开始: 2026-06-12
+- 📅 v1.4.0 Phase 1 完成: 2026-06-21
+- 📅 v1.4.0 RC1 发布: 2026-08-24
+- 📅 v1.4.0 最终发布: 2026-09-01
+
 **下一更新**: v1.4.0 Phase 1 完成时
