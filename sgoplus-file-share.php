@@ -31,6 +31,9 @@ require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-shortcode.php';
 require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-downloader.php';
 require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-settings.php';
 
+// AI Features (v1.4.0+)
+require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-engine.php';
+
 /**
  * Global Helper: Check if PRO license is active.
  * Declared at global scope (no namespace) so all included classes can call it freely.
