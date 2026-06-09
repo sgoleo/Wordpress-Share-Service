@@ -82,6 +82,46 @@
 
 ---
 
+### ✅ Day 6-8：Abilities API + REST 端點（已完成）
+
+**Day 6：Abilities API 後端**
+- [x] `class-sgoplus-fs-ai-abilities.php`（200+ 行）
+- [x] 向 WordPress 7.0 Abilities API 註冊三個功能
+  - `sgoplus/generate-description` — 權限：edit_posts
+  - `sgoplus/classify-file` — 權限：edit_posts
+  - `sgoplus/enhance-search` — 權限：read
+- [x] 實裝 can_generate_description()、can_classify_file()、can_enhance_search()
+- [x] 實裝 get_available_abilities() 用於前端狀態
+- [x] 完整的權限檢查邏輯
+
+**Day 7：REST API 端點**
+- [x] `class-sgoplus-fs-ai-rest.php`（400+ 行）
+- [x] 三個 POST 端點註冊
+  - `POST /wp-json/sgoplus-ai/v1/generate-description`
+  - `POST /wp-json/sgoplus-ai/v1/classify-file`
+  - `POST /wp-json/sgoplus-ai/v1/enhance-search`
+- [x] 請求參數驗證
+- [x] 統一的錯誤/成功回應格式
+- [x] 正確的 HTTP 狀態碼（200、400、403）
+- [x] 權限檢查（permission_callback）
+
+**Day 8：React 前端元件**
+- [x] `assets/ai-panel.js`（400+ 行 React）
+- [x] 三個主要 UI 區域
+  - Generate Description：textarea 輸出 + 複製按鈕
+  - Classify File：標籤顯示 + 信心度
+  - Enhance Search：關鍵詞輸入/輸出
+- [x] 異步 API 呼叫（wp.apiFetch）
+- [x] 加載狀態（Spinner）和錯誤提示（Notice）
+- [x] 所有輸出的複製到剪貼板功能
+- [x] 使用 WordPress @components 和 @element
+
+**提交**:
+- FREE: `fcb39c8` feat: Phase 2 Day 6-8 - Abilities API + REST endpoints implementation
+- PRO: `b39664b` feat: Phase 2 Day 6-8 - Abilities API + REST endpoints implementation (PRO version sync)
+
+---
+
 ### ⏳ Day 6-8：Abilities API + REST 端點（稍後）
 
 **預期實作**：
@@ -141,11 +181,12 @@
 | Phase 2 Day 1 | 1 | 1 | ✅ 100% |
 | Phase 2 Day 3 | 1 | 1 | ✅ 100% |
 | Phase 2 Day 5 | 1.5 | 1.5 | ✅ 100% |
-| Phase 2 Day 6-8 | 3 | 0 | ⏳ 0% |
-| Phase 2 整體 | 14 | 4.5 | ✅ 32% |
+| Phase 2 Day 6-8 | 3 | 3 | ✅ 100% |
+| Phase 2 Day 9-14 | 6.5 | 0 | ⏳ 0% |
+| Phase 2 整體 | 14 | 7.5 | ✅ 54% |
 
 **預計完成時間**: 2026-07-07（14 天開發）
 
 ---
 
-**狀態**: 🟢 Day 5 完成，準備開始 Day 6-8（Abilities API + REST 端點）
+**狀態**: 🟢 Day 6-8 完成，準備開始 Day 9-14（PRO 功能 + 測試）
