@@ -3,8 +3,8 @@ SGOplus File Share
 Contributors: sgoleo, sgoplus
 Tags: file sharing, secure download, password protection, downloads, cloud share
 Requires at least: 6.5
-Tested up to: 6.9
-Stable tag: 1.2.3
+Tested up to: 7.0
+Stable tag: 1.3.0
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -39,6 +39,11 @@ SGOplus File Share is built with privacy in mind.
 *   **No Third-Party Services**: This version of the plugin does not communicate with any third-party APIs or external services.
 
 == Changelog ==
+
+= 1.3.0 =
+* Compatibility: Full WordPress 7.0 support and testing.
+* Code: Resolved merge conflicts and cleaned up codebase for WordPress 7.0 compatibility.
+* Updated: Tested up to WordPress 7.0.
 
 = 1.2.3 =
 * Optimization: Converted to a standalone free version with all acceleration features unlocked.
