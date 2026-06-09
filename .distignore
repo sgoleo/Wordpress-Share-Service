@@ -1,0 +1,53 @@
+# Files to exclude from WordPress.org distribution
+
+# Version control
+.git
+.gitignore
+
+# Development files
+*.md
+.github
+.editorconfig
+.phpcs.xml
+.phpcs.xml.dist
+
+# Node/npm (if used)
+node_modules
+package.json
+package-lock.json
+yarn.lock
+webpack.config.js
+
+# IDE
+.vscode
+.idea
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# Build/temp files
+*.zip
+dist/
+build/
+
+# Documentation
+docs/
+CONTRIBUTING.md
+CHANGELOG.md
+
+# Test files
+tests/
+phpunit.xml
+.phpunit.cache
+
+# Archive
+*.tar.gz
+*.tar.bz2
+
+# Ignore everything in root except specific files
+/*
+!/assets/
+!/includes/
+!/sgoplus-file-share.php
+!/readme.txt
+!/LICENSE

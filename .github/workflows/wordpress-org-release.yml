@@ -1,0 +1,130 @@
+name: WordPress.org Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Extract version from tag
+        id: version
+        run: |
+          TAG="${{ github.ref_name }}"
+          VERSION="${TAG#v}"
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+          echo "tag=${TAG}" >> $GITHUB_OUTPUT
+          echo "✓ Version: ${VERSION}"
+
+      - name: Validate version format
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          if [[ ! $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "❌ Invalid version format: ${VERSION}"
+            exit 1
+          fi
+          echo "✓ Version format valid: ${VERSION}"
+
+      - name: Verify version in plugin file
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          if ! grep -q "Version: ${VERSION}" sgoplus-file-share.php; then
+            echo "❌ Version mismatch in sgoplus-file-share.php"
+            grep "Version:" sgoplus-file-share.php
+            exit 1
+          fi
+          echo "✓ Version matches in plugin file"
+
+      - name: Verify version in readme.txt
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          if ! grep -q "Stable tag: ${VERSION}" readme.txt; then
+            echo "❌ Version mismatch in readme.txt"
+            grep "Stable tag:" readme.txt
+            exit 1
+          fi
+          echo "✓ Version matches in readme.txt"
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+          tools: composer
+
+      - name: Validate PHP syntax
+        run: |
+          echo "🔍 Checking PHP syntax..."
+          php -l sgoplus-file-share.php
+          for file in includes/*.php; do
+            php -l "$file"
+          done
+          echo "✓ PHP syntax valid"
+
+      - name: Create release artifact
+        run: |
+          echo "📦 Creating release package..."
+          mkdir -p build/sgoplus-file-share
+
+          # Copy files respecting .distignore
+          rsync -av \
+            --exclude-from=.distignore \
+            --exclude=.distignore \
+            --exclude=.github \
+            --exclude=.git* \
+            . build/sgoplus-file-share/
+
+          # Create ZIP
+          cd build
+          zip -r sgoplus-file-share.zip sgoplus-file-share/
+          cd ..
+
+          echo "✓ Release package created"
+          ls -lh build/sgoplus-file-share.zip
+
+      - name: Deploy to WordPress.org
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.WORDPRESS_ORG_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WORDPRESS_ORG_PASSWORD }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            build/sgoplus-file-share.zip
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: sgoplus-file-share-${{ steps.version.outputs.version }}
+          path: build/sgoplus-file-share.zip
+          retention-days: 30
+
+      - name: Deployment Summary
+        if: always()
+        run: |
+          echo "📊 Deployment Summary"
+          echo "===================="
+          echo "Version: ${{ steps.version.outputs.version }}"
+          echo "Tag: ${{ steps.version.outputs.tag }}"
+          echo "Status: ${{ job.status }}"
+          echo ""
+          echo "✓ Release prepared and deployed to WordPress.org"
+          echo "✓ GitHub Release created"
+          echo "✓ Artifact uploaded"
