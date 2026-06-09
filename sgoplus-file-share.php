@@ -2,15 +2,16 @@
 /**
  * Plugin Name: SGOplus File Share
  * Description: A secure plugin for sharing password-protected files with advanced performance optimization.
- * Version: 1.2.3
+ * Version: 1.3.0
  * Author: SGOplus
  * Author URI: https://sgoplus.one/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.5
- * Tested up to: 6.9
+ * Tested up to: 7.0
  * Requires PHP: 8.0
- * Stable tag: 1.2.3
+ * Stable tag: 1.3.0
+ * WordPress 7.0 Compatible: Yes ✓
  * Text Domain: sgoplus-file-share
  */
 
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define constants (outside any namespace, so they are truly global).
-define( 'SGOPLUS_FS_VERSION', '1.2.3' );
+define( 'SGOPLUS_FS_VERSION', '1.3.0' ); // WordPress 7.0 Compatible (PRO Version)
 define( 'SGOPLUS_FS_PATH', wp_normalize_path( plugin_dir_path( __FILE__ ) ) );
 define( 'SGOPLUS_FS_URL', plugin_dir_url( __FILE__ ) );
 
