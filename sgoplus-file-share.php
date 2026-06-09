@@ -34,6 +34,7 @@ require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-settings.php';
 // AI Features (v1.4.0+)
 require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-engine.php';
 require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-cache.php';
+require_once SGOPLUS_FS_PATH . 'includes/class-sgoplus-fs-ai-features.php';
 
 /**
  * Global Helper: Check if PRO license is active.

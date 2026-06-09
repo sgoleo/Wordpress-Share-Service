@@ -1,7 +1,7 @@
 # Phase 2 進度報告
 
 **更新時間**: 2026-06-09  
-**當前階段**: Day 1 ✅ 完成 → 準備 Day 3
+**當前階段**: Day 5 ✅ 完成 → 準備 Day 6-8
 
 ---
 
@@ -38,43 +38,47 @@
 
 ---
 
-## 待完成
+### ✅ Day 3：AI Cache 層（已完成）
 
-### ⏳ Day 3：AI Cache 層（即將開始）
+**實作內容**：
+- [x] `class-sgoplus-fs-ai-cache.php`（快取管理類）
+- [x] 快取讀寫邏輯（3 種 TTL：30天、7天、1小時）
+- [x] 用量追蹤和統計
+- [x] 快取過期清理機制
+- [x] Scheduled cleanup 任務配置
 
-**預期實作**：
-1. **`class-sgoplus-fs-ai-cache.php`** — 快取管理類
-   - 快取讀寫邏輯（3 種 TTL：30天、7天、1小時）
-   - 用量追蹤
-   - 快取過期清理
-   - 快取命中率統計
+**關鍵方法已實裝**：
+- `get( $post_id, $ai_type ): ?string`
+- `set( $post_id, $ai_type, $output, $model ): bool`
+- `rate( $post_id, $ai_type, $rating ): bool`
+- `get_cache_hit_rate(): float`
+- `log_usage( $provider, $input_tokens, $output_tokens ): void`
+- `get_monthly_usage( $month ): array`
+- `cleanup_expired(): int`
+- `get_ttl_for_type( $ai_type ): int`
 
-2. **關鍵方法**：
-   - `get( $post_id, $ai_type ): ?string`
-   - `set( $post_id, $ai_type, $output, $model ): bool`
-   - `rate( $post_id, $ai_type, $rating ): bool`
-   - `get_cache_hit_rate(): float`
-   - `log_usage( $provider, $input_tokens, $output_tokens ): void`
-   - `get_monthly_usage( $month ): array`
-   - `cleanup_expired(): int`
-
-3. **自動化任務**：
-   - Daily cron: `wp_scheduled_event_sgoplus_ai_cleanup`
+**提交**: 
+- FREE: `d9d16d4` feat: Phase 2 Day 3 - AI Cache layer implementation
+- PRO: `f822aac` feat: Phase 2 Day 3 - AI Cache layer implementation (PRO version sync)
 
 ---
 
-### ⏳ Day 5：FREE AI 功能（稍後）
+### ✅ Day 5：FREE AI 功能（已完成）
 
-**預期實作**：
-1. **`class-sgoplus-fs-ai-features.php`** — FREE 功能實現
-   - `generate_description( $post_id )`
-   - `classify_file( $post_id )`
-   - `enhance_search_query( $query )`
+**實作內容**：
+- [x] `class-sgoplus-fs-ai-features.php` — FREE 功能實現
+- [x] `generate_description( $post_id )` — 手動觸發生成文件描述
+- [x] `classify_file( $post_id )` — 建議分類標籤
+- [x] `enhance_search_query( $query )` — 搜尋語意擴展
 
-2. **提示詞範本**：
-   - 描述生成：50-150 字文件說明
-   - 分類建議：5 個分類標籤 + 信心度
-   - 搜尋增強：8 個相關關鍵詞
+**技術特性**：
+- 提示詞範本已實裝
+  - 描述生成：50-150 字文件說明
+  - 分類建議：5 個分類標籤 + 信心度（0-1）
+  - 搜尋增強：8 個相關關鍵詞
+- AI_Engine 和 AI_Cache 整合完成
+- 錯誤處理和驗證邏輯完整
+- 支援 JSON 結果解析和驗證
 
 ---
 
@@ -135,13 +139,13 @@
 |------|---------|---------|------|
 | Phase 1 | 1 | 1 | ✅ 100% |
 | Phase 2 Day 1 | 1 | 1 | ✅ 100% |
-| Phase 2 Day 3 | 1 | 0 | ⏳ 0% |
-| Phase 2 Day 5 | 1.5 | 0 | ⏳ 0% |
+| Phase 2 Day 3 | 1 | 1 | ✅ 100% |
+| Phase 2 Day 5 | 1.5 | 1.5 | ✅ 100% |
 | Phase 2 Day 6-8 | 3 | 0 | ⏳ 0% |
-| Phase 2 整體 | 14 | 2 | ✅ 14% |
+| Phase 2 整體 | 14 | 4.5 | ✅ 32% |
 
 **預計完成時間**: 2026-07-07（14 天開發）
 
 ---
 
-**狀態**: 🟢 按計劃進行，準備開始 Day 3
+**狀態**: 🟢 Day 5 完成，準備開始 Day 6-8（Abilities API + REST 端點）
