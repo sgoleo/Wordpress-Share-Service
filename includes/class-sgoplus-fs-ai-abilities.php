@@ -48,7 +48,7 @@ class AI_Abilities {
 				'capability' => 'edit_posts',
 				'context' => array( 'post', 'media' ),
 				'supported_contexts' => array(
-					'sgoplus_file',
+					'sgoplus_fs_file',
 				),
 			)
 		);
@@ -62,7 +62,7 @@ class AI_Abilities {
 				'capability' => 'edit_posts',
 				'context' => array( 'post', 'media' ),
 				'supported_contexts' => array(
-					'sgoplus_file',
+					'sgoplus_fs_file',
 				),
 			)
 		);
@@ -88,7 +88,7 @@ class AI_Abilities {
 	 * 權限檢查：
 	 * 1. 用戶必須能夠編輯該文章
 	 * 2. AI 服務必須可用
-	 * 3. 文章必須是 sgoplus_file 類型
+	 * 3. 文章必須是 sgoplus_fs_file 類型
 	 *
 	 * @param int $post_id 文章 ID
 	 * @return bool
@@ -101,7 +101,7 @@ class AI_Abilities {
 
 		// 檢查文章類型
 		$post = get_post( $post_id );
-		if ( ! $post || 'sgoplus_file' !== $post->post_type ) {
+		if ( ! $post || 'sgoplus_fs_file' !== $post->post_type ) {
 			return false;
 		}
 
@@ -115,7 +115,7 @@ class AI_Abilities {
 	 * 權限檢查：
 	 * 1. 用戶必須能夠編輯該文章
 	 * 2. AI 服務必須可用
-	 * 3. 文章必須是 sgoplus_file 類型
+	 * 3. 文章必須是 sgoplus_fs_file 類型
 	 *
 	 * @param int $post_id 文章 ID
 	 * @return bool
@@ -128,7 +128,7 @@ class AI_Abilities {
 
 		// 檢查文章類型
 		$post = get_post( $post_id );
-		if ( ! $post || 'sgoplus_file' !== $post->post_type ) {
+		if ( ! $post || 'sgoplus_fs_file' !== $post->post_type ) {
 			return false;
 		}
 

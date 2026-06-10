@@ -1,0 +1,13 @@
+{
+  "name": "sgoplus-file-share-free",
+  "version": "1.4.0-rc",
+  "description": "SGOplus File Share Free - React build environment",
+  "private": true,
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^32.4.0"
+  }
+}

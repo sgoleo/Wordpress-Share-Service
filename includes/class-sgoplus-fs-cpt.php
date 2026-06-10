@@ -50,10 +50,61 @@ class CPT {
 
 		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
 		add_action( 'save_post', array( $this, 'save_meta_data' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 
 		// Add ID and Downloads columns to list view
 		add_filter( 'manage_sgoplus_fs_file_posts_columns', array( $this, 'add_id_column' ) );
 		add_action( 'manage_sgoplus_fs_file_posts_custom_column', array( $this, 'display_id_column' ), 10, 2 );
+	}
+
+	/**
+	 * Enqueue administrative CSS and JS assets.
+	 *
+	 * @param string $hook The current admin page hook.
+	 * @return void
+	 */
+	public function enqueue_admin_assets( $hook ): void {
+		global $post;
+
+		// Load only on the post edit screens for sgoplus_fs_file
+		if ( 'post.php' === $hook || 'post-new.php' === $hook ) {
+			if ( isset( $post ) && 'sgoplus_fs_file' === $post->post_type ) {
+				$asset_file_path = SGOPLUS_FS_PATH . 'build/index.asset.php';
+				
+				if ( file_exists( $asset_file_path ) ) {
+					$asset_file = include $asset_file_path;
+
+					wp_enqueue_script(
+						'sgoplus-fs-ai-panel',
+						SGOPLUS_FS_URL . 'build/index.js',
+						$asset_file['dependencies'],
+						$asset_file['version'],
+						true
+					);
+
+					wp_localize_script(
+						'sgoplus-fs-ai-panel',
+						'sgoplusFsAiData',
+						array(
+							'postId'  => $post->ID,
+							'isAdmin' => current_user_can( 'manage_options' ),
+							'isPro'   => false,
+						)
+					);
+
+					// Enqueue standard WordPress components styles so React UI displays correctly.
+					wp_enqueue_style( 'wp-components' );
+
+					// Enqueue cache-busted admin stylesheet
+					wp_enqueue_style(
+						'sgoplus-fs-ai-style',
+						SGOPLUS_FS_URL . 'assets/sgoplus-fs-admin.css',
+						array( 'wp-components' ),
+						time()
+					);
+				}
+			}
+		}
 	}
 
 	public function register_taxonomy() {
@@ -141,7 +192,7 @@ class CPT {
 		echo '</div>';
 
 		echo '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">';
-			echo '<div><label><strong>' . esc_html__( 'File Upload / Selection:', 'sgoplus-file-share' ) . '</strong></label><br>';
+			echo '<div><strong>' . esc_html__( 'File Upload / Selection:', 'sgoplus-file-share' ) . '</strong><br>';
 			echo '<div id="sgoplus-fs-file-selector-container" style="margin-top: 10px;">';
 				$attachment_id = get_post_meta( $post->ID, '_sgoplus_fs_attachment_id', true );
 				$filename = $attachment_id ? basename( get_attached_file( $attachment_id ) ) : '';
@@ -158,9 +209,9 @@ class CPT {
 				echo '<p class="description">' . esc_html__( 'Choose a file from the Media Library or upload a new one.', 'sgoplus-file-share' ) . '</p>';
 			echo '</div></div>';
 			
-			echo '<div><label><strong>' . esc_html__( 'Password Protection:', 'sgoplus-file-share' ) . '</strong>' . esc_html( $has_password ) . '</label><br>';
+			echo '<div><label for="sgoplus_fs_password"><strong>' . esc_html__( 'Password Protection:', 'sgoplus-file-share' ) . '</strong>' . esc_html( $has_password ) . '</label><br>';
 			echo '<div style="display:flex; gap:10px; align-items:center; margin-top: 10px;">';
-			echo '<input type="password" name="sgoplus_fs_password" value="" placeholder="' . esc_attr__( 'Set new password', 'sgoplus-file-share' ) . '" style="flex:1; height: 30px;" />';
+			echo '<input type="password" id="sgoplus_fs_password" name="sgoplus_fs_password" value="" placeholder="' . esc_attr__( 'Set new password', 'sgoplus-file-share' ) . '" style="flex:1; height: 30px;" />';
 			if ( get_post_meta( $post->ID, '_sgoplus_fs_password', true ) ) {
 				echo '<label style="color:#d63031; font-weight:600; cursor:pointer;"><input type="checkbox" name="sgoplus_fs_clear_password" value="1" /> ' . esc_html__( 'Clear', 'sgoplus-file-share' ) . '</label>';
 			}
@@ -183,8 +234,13 @@ class CPT {
 			echo '</div>';
 		echo '</div>';
 
-		echo '<p><label><strong>' . esc_html__( 'Update Log:', 'sgoplus-file-share' ) . '</strong></label><br>';
-		echo '<textarea name="sgoplus_fs_update_log" style="width:100%; height:100px;">' . esc_textarea( $update_log ) . '</textarea></p>';
+		echo '<p><label for="sgoplus_fs_update_log"><strong>' . esc_html__( 'Update Log:', 'sgoplus-file-share' ) . '</strong></label><br>';
+		echo '<textarea id="sgoplus_fs_update_log" name="sgoplus_fs_update_log" style="width:100%; height:100px;">' . esc_textarea( $update_log ) . '</textarea></p>';
+
+		// Render the React AI Panel mounting container
+		echo '<div style="margin-top: 25px; border-top: 1px solid #ddd; padding-top: 20px;">';
+		echo '<div id="sgoplus-ai-panel-root"></div>';
+		echo '</div>';
 	}
 
 	public function save_meta_data( $post_id ) {

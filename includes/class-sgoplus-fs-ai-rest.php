@@ -129,6 +129,15 @@ class AI_REST {
 			);
 		}
 
+		// 確保結果是字串
+		if ( ! is_string( $result ) ) {
+			return $this->error_response(
+				'invalid_description_format',
+				__( 'AI 描述結果格式無效。', 'sgoplus-file-share' ),
+				500
+			);
+		}
+
 		// 成功回應
 		return $this->success_response(
 			array(
@@ -178,10 +187,19 @@ class AI_REST {
 			);
 		}
 
+		// 確保結果是陣列且包含 tags 鍵
+		if ( ! is_array( $result ) || ! isset( $result['tags'] ) || ! is_array( $result['tags'] ) ) {
+			return $this->error_response(
+				'invalid_classification_format',
+				__( 'AI 分類結果格式無效。', 'sgoplus-file-share' ),
+				500
+			);
+		}
+
 		// 成功回應
 		return $this->success_response(
 			array(
-				'tags' => $result['tags'] ?? array(),
+				'tags' => $result['tags'],
 				'confidence' => $result['confidence'] ?? 0.8,
 				'model' => 'claude-opus-4.6',
 				'post_id' => $post_id,
@@ -228,11 +246,20 @@ class AI_REST {
 			);
 		}
 
+		// 確保結果是陣列且包含 keywords 鍵
+		if ( ! is_array( $result ) || ! isset( $result['keywords'] ) || ! is_array( $result['keywords'] ) ) {
+			return $this->error_response(
+				'invalid_search_format',
+				__( 'AI 搜尋擴展結果格式無效。', 'sgoplus-file-share' ),
+				500
+			);
+		}
+
 		// 成功回應
 		return $this->success_response(
 			array(
 				'original_query' => $query,
-				'keywords' => $result['keywords'] ?? array(),
+				'keywords' => $result['keywords'],
 				'model' => 'claude-opus-4.6',
 			)
 		);

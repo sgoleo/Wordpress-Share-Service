@@ -112,7 +112,10 @@ class AI_Features {
 		// 1. 檢查快取
 		$cached = $this->cache->get( $post_id, 'classification' );
 		if ( null !== $cached ) {
-			return json_decode( $cached, true );
+			$decoded = json_decode( $cached, true );
+			if ( is_array( $decoded ) && isset( $decoded['tags'] ) && is_array( $decoded['tags'] ) ) {
+				return $decoded;
+			}
 		}
 
 		// 2. 取得文件資訊
@@ -132,7 +135,7 @@ class AI_Features {
 		}
 
 		// 5. 驗證結果結構
-		if ( ! isset( $result['tags'] ) || ! is_array( $result['tags'] ) ) {
+		if ( ! is_array( $result ) || ! isset( $result['tags'] ) || ! is_array( $result['tags'] ) ) {
 			return new \WP_Error(
 				'invalid_classification_format',
 				__( 'AI 分類結果格式無效。', 'sgoplus-file-share' )
@@ -188,7 +191,10 @@ class AI_Features {
 		$cached = get_transient( 'sgoplus_ai_search_' . $cache_key );
 
 		if ( false !== $cached ) {
-			return json_decode( $cached, true );
+			$decoded = json_decode( $cached, true );
+			if ( is_array( $decoded ) && isset( $decoded['keywords'] ) && is_array( $decoded['keywords'] ) ) {
+				return $decoded;
+			}
 		}
 
 		// 2. 構建提示詞
@@ -202,7 +208,7 @@ class AI_Features {
 		}
 
 		// 4. 驗證結果結構
-		if ( ! isset( $result['keywords'] ) || ! is_array( $result['keywords'] ) ) {
+		if ( ! is_array( $result ) || ! isset( $result['keywords'] ) || ! is_array( $result['keywords'] ) ) {
 			return new \WP_Error(
 				'invalid_search_format',
 				__( 'AI 搜尋擴展結果格式無效。', 'sgoplus-file-share' )
@@ -283,20 +289,78 @@ class AI_Features {
 	private function get_file_info( int $post_id ) {
 		$post = get_post( $post_id );
 
-		if ( ! $post || 'sgoplus_file' !== $post->post_type ) {
+		if ( ! $post || 'sgoplus_fs_file' !== $post->post_type ) {
 			return new \WP_Error(
 				'invalid_post',
 				__( '無效的文件 ID。', 'sgoplus-file-share' )
 			);
 		}
 
-		$filename = get_post_meta( $post_id, '_file_name', true );
-		$file_size = get_post_meta( $post_id, '_file_size', true );
+		$attachment_id = get_post_meta( $post_id, '_sgoplus_fs_attachment_id', true );
+		$file_url = get_post_meta( $post_id, '_sgoplus_fs_file_url', true );
 
-		if ( empty( $filename ) ) {
+		// Ensure we are working with clean scalar strings
+		if ( is_array( $attachment_id ) ) {
+			$attachment_id = ! empty( $attachment_id ) ? reset( $attachment_id ) : '';
+		}
+		if ( is_array( $file_url ) ) {
+			$file_url = ! empty( $file_url ) ? reset( $file_url ) : '';
+		}
+
+		$attachment_id = sanitize_text_field( (string) $attachment_id );
+		$file_url      = esc_url_raw( (string) $file_url );
+
+		if ( empty( $attachment_id ) && empty( $file_url ) ) {
+			return new \WP_Error(
+				'no_file_associated',
+				__( '此共享文件尚未關聯任何實體檔案。', 'sgoplus-file-share' )
+			);
+		}
+
+		$filename = '';
+		$file_size = 0;
+
+		// Try loading via attachment ID first (if valid and numeric)
+		if ( ! empty( $attachment_id ) && is_numeric( $attachment_id ) ) {
+			$attachment_id_int = (int) $attachment_id;
+			if ( $attachment_id_int > 0 ) {
+				$path = get_attached_file( $attachment_id_int );
+				if ( $path ) {
+					$filename = basename( $path );
+					if ( file_exists( $path ) ) {
+						$file_size = (int) @filesize( $path );
+					}
+				}
+			}
+		}
+
+		// Fallback to file URL if filename is not found yet
+		if ( empty( $filename ) && ! empty( $file_url ) ) {
+			// Strip queries/fragments to extract base filename
+			$parsed_url = wp_parse_url( $file_url );
+			if ( isset( $parsed_url['path'] ) && ! empty( $parsed_url['path'] ) ) {
+				$filename = basename( $parsed_url['path'] );
+			} else {
+				$filename = basename( $file_url );
+			}
+
+			// Clean filename to prevent any folder traversal or invalid characters
+			$filename_parts = explode( '?', $filename );
+			$filename = reset( $filename_parts );
+			$filename_parts = explode( '#', $filename );
+			$filename = reset( $filename_parts );
+
+			$path = $this->url_to_path( $file_url, is_numeric( $attachment_id ) ? (int) $attachment_id : 0 );
+			if ( $path && file_exists( $path ) ) {
+				$file_size = (int) @filesize( $path );
+			}
+		}
+
+		// Ensure we found a filename, and it's not a root path or directory reference
+		if ( empty( $filename ) || $filename === '/' || $filename === '.' || $filename === '..' ) {
 			return new \WP_Error(
 				'no_filename',
-				__( '文件名未找到。', 'sgoplus-file-share' )
+				__( '找不到關聯的檔案名稱。', 'sgoplus-file-share' )
 			);
 		}
 
@@ -309,9 +373,40 @@ class AI_Features {
 
 		return array(
 			'filename' => sanitize_file_name( $filename ),
-			'type' => $file_type,
-			'size' => $size_formatted,
+			'type'     => $file_type,
+			'size'     => $size_formatted,
 		);
+	}
+
+	private function url_to_path( $url, $attachment_id = 0 ) {
+		if ( ! empty( $attachment_id ) ) {
+			$path = get_attached_file( $attachment_id );
+			if ( $path && file_exists( $path ) ) {
+				return $path;
+			}
+		}
+
+		$upload_dir = wp_upload_dir();
+		$base_url = $upload_dir['baseurl'];
+		$base_path = $upload_dir['basedir'];
+		$norm_url = str_replace( array( 'http://', 'https://' ), '//', $url );
+		$norm_base_url = str_replace( array( 'http://', 'https://' ), '//', $base_url );
+		if ( strpos( $norm_url, $norm_base_url ) === 0 ) {
+			return wp_normalize_path( str_replace( $norm_base_url, $base_path, $norm_url ) );
+		}
+
+		$attachment_id = attachment_url_to_postid( $url );
+		if ( $attachment_id ) {
+			return get_attached_file( $attachment_id );
+		}
+
+		$content_url = content_url();
+		$norm_content_url = str_replace( array( 'http://', 'https://' ), '//', $content_url );
+		if ( strpos( $norm_url, $norm_content_url ) === 0 ) {
+			$rel_path = str_replace( $norm_content_url, '', $norm_url );
+			return wp_normalize_path( WP_CONTENT_DIR . $rel_path );
+		}
+		return false;
 	}
 
 	/**
@@ -338,8 +433,6 @@ class AI_Features {
 	 * @return string
 	 */
 	private function get_used_model(): string {
-		// 簡化版：直接返回預設模型
-		// 完整版應從實際的 API 回應中取得
 		return get_option( 'sgoplus_ai_model_preference', 'claude-opus-4.6' );
 	}
 }

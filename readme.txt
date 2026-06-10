@@ -3,7 +3,7 @@ Contributors: sgoplus
 Tags: file sharing, secure download, password protection, downloads, cloud share
 Requires at least: 6.5
 Tested up to: 7.0
-Stable tag: 1.3.0
+Stable tag: 1.4.0-rc
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -40,6 +40,11 @@ SGOplus File Share is built with privacy in mind.
 * **No Third-Party Services**: This version of the plugin does not communicate with any third-party APIs or external services.
 
 == Changelog ==
+
+= 1.4.0-rc =
+* Added: AI integration with WordPress 7.0 Connectors and Abilities APIs.
+* Added: AI-powered file description generation, classification tags, and semantic search queries.
+* Fixed: Critical typo checking custom post type name in AI features.
 
 = 1.3.0 =
 * Full WordPress 7.0 compatibility - Verified on live WordPress 7.0 websites.
