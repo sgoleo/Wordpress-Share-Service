@@ -1,0 +1,356 @@
+/**
+ * SGOplus AI Panel — Styles
+ *
+ * Styling for the AI Features panel component
+ */
+
+/* Container & Layout */
+.sgoplus-ai-panel {
+	background: #ffffff;
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.sgoplus-ai-section {
+	margin-bottom: 24px;
+	padding-bottom: 24px;
+}
+
+.sgoplus-ai-section:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+.sgoplus-ai-divider {
+	border: none;
+	border-top: 1px solid #e5e7eb;
+	margin: 16px 0;
+	opacity: 0.5;
+}
+
+/* Headings & Text */
+.sgoplus-ai-section h3 {
+	margin: 0 0 8px 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1f2937;
+	line-height: 1.4;
+}
+
+.sgoplus-ai-section .description {
+	margin: 0 0 16px 0;
+	font-size: 14px;
+	color: #6b7280;
+	line-height: 1.5;
+}
+
+/* Buttons */
+.sgoplus-ai-button {
+	min-width: 140px;
+	padding: 8px 16px;
+	font-size: 14px;
+	font-weight: 500;
+	border-radius: 4px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: all 0.2s ease;
+}
+
+.sgoplus-ai-button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.sgoplus-ai-button:hover:not(:disabled) {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.sgoplus-ai-copy-btn {
+	margin-top: 12px;
+	font-size: 13px;
+	padding: 6px 12px;
+}
+
+/* Input Fields */
+.sgoplus-ai-input {
+	width: 100%;
+	padding: 10px 12px;
+	font-size: 14px;
+	border: 1px solid #d1d5db;
+	border-radius: 4px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	margin-bottom: 12px;
+	transition: border-color 0.2s ease;
+}
+
+.sgoplus-ai-input:focus {
+	outline: none;
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.sgoplus-ai-input:disabled {
+	background-color: #f3f4f6;
+	cursor: not-allowed;
+	color: #9ca3af;
+}
+
+/* Result Container */
+.sgoplus-ai-result {
+	margin-top: 16px;
+	padding: 12px;
+	background-color: #f9fafb;
+	border-left: 4px solid #3b82f6;
+	border-radius: 4px;
+	animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.sgoplus-ai-result .result-label {
+	margin: 0 0 8px 0;
+	font-size: 13px;
+	font-weight: 600;
+	color: #374151;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+/* Textarea */
+.sgoplus-ai-textarea {
+	width: 100%;
+	padding: 10px;
+	font-size: 13px;
+	border: 1px solid #d1d5db;
+	border-radius: 4px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, monospace;
+	resize: vertical;
+	margin: 8px 0;
+	background-color: #ffffff;
+	color: #1f2937;
+	line-height: 1.5;
+}
+
+.sgoplus-ai-textarea:focus {
+	outline: none;
+	border-color: #3b82f6;
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Tags Display */
+.sgoplus-ai-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+.sgoplus-ai-tag {
+	display: inline-block;
+	padding: 4px 12px;
+	background-color: #dbeafe;
+	color: #1e40af;
+	border-radius: 16px;
+	font-size: 13px;
+	font-weight: 500;
+	border: 1px solid #93c5fd;
+	white-space: nowrap;
+}
+
+.sgoplus-ai-tag:hover {
+	background-color: #bfdbfe;
+	border-color: #60a5fa;
+}
+
+/* Keywords Display */
+.sgoplus-ai-keywords {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 8px 0;
+}
+
+.sgoplus-ai-keyword {
+	display: inline-block;
+	padding: 4px 12px;
+	background-color: #dcfce7;
+	color: #166534;
+	border-radius: 16px;
+	font-size: 13px;
+	font-weight: 500;
+	border: 1px solid #86efac;
+	white-space: nowrap;
+}
+
+.sgoplus-ai-keyword:hover {
+	background-color: #bbf7d0;
+	border-color: #4ade80;
+}
+
+/* Loading State */
+.components-spinner {
+	margin-right: 8px;
+	display: inline-block !important;
+}
+
+/* Notice Component */
+.components-notice {
+	margin: 12px 0;
+}
+
+.components-notice.is-error {
+	background-color: #fee2e2;
+	border-left-color: #dc2626;
+	color: #991b1b;
+}
+
+.components-notice.is-success {
+	background-color: #dcfce7;
+	border-left-color: #16a34a;
+	color: #166534;
+}
+
+/* Panel Body */
+.components-panel__body {
+	border-bottom: 1px solid #e5e7eb;
+}
+
+.components-panel__body:last-child {
+	border-bottom: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.sgoplus-ai-section {
+		margin-bottom: 16px;
+		padding-bottom: 16px;
+	}
+
+	.sgoplus-ai-section h3 {
+		font-size: 15px;
+	}
+
+	.sgoplus-ai-button {
+		min-width: 120px;
+		font-size: 13px;
+		padding: 7px 12px;
+	}
+
+	.sgoplus-ai-tags,
+	.sgoplus-ai-keywords {
+		gap: 6px;
+	}
+
+	.sgoplus-ai-tag,
+	.sgoplus-ai-keyword {
+		font-size: 12px;
+		padding: 3px 10px;
+	}
+}
+
+/* Accessibility */
+.sgoplus-ai-button:focus-visible {
+	outline: 2px solid #3b82f6;
+	outline-offset: 2px;
+}
+
+.sgoplus-ai-input:focus-visible,
+.sgoplus-ai-textarea:focus-visible {
+	outline: 2px solid #3b82f6;
+	outline-offset: 2px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+	.sgoplus-ai-panel {
+		background: #1f2937;
+		border-color: #374151;
+	}
+
+	.sgoplus-ai-section h3 {
+		color: #f3f4f6;
+	}
+
+	.sgoplus-ai-section .description {
+		color: #d1d5db;
+	}
+
+	.sgoplus-ai-divider {
+		border-top-color: #374151;
+	}
+
+	.sgoplus-ai-result {
+		background-color: #111827;
+		border-left-color: #60a5fa;
+	}
+
+	.sgoplus-ai-result .result-label {
+		color: #e5e7eb;
+	}
+
+	.sgoplus-ai-textarea {
+		background-color: #111827;
+		color: #f3f4f6;
+		border-color: #4b5563;
+	}
+
+	.sgoplus-ai-input {
+		background-color: #111827;
+		color: #f3f4f6;
+		border-color: #4b5563;
+	}
+
+	.sgoplus-ai-tag {
+		background-color: #1e3a8a;
+		color: #93c5fd;
+		border-color: #3b82f6;
+	}
+
+	.sgoplus-ai-tag:hover {
+		background-color: #1e40af;
+		border-color: #60a5fa;
+	}
+
+	.sgoplus-ai-keyword {
+		background-color: #1b4332;
+		color: #86efac;
+		border-color: #4ade80;
+	}
+
+	.sgoplus-ai-keyword:hover {
+		background-color: #1f4d3e;
+		border-color: #65a30d;
+	}
+
+	.components-notice.is-error {
+		background-color: #7f1d1d;
+		border-left-color: #fca5a5;
+		color: #fecaca;
+	}
+
+	.components-notice.is-success {
+		background-color: #1b4332;
+		border-left-color: #86efac;
+		color: #d1fae5;
+	}
+}
+
+/* Print Styles */
+@media print {
+	.sgoplus-ai-button {
+		display: none;
+	}
+}
