@@ -20,16 +20,13 @@ class AI_Abilities {
 
 	public function __construct() {
 		$this->engine = new AI_Engine();
-		add_action( 'wp_loaded', array( $this, 'register_abilities' ) );
+		add_action( 'wp_abilities_api_init', array( $this, 'register_abilities' ) );
 	}
 
 	/**
 	 * 向 WordPress 7.0 Abilities API 註冊三個 AI 功能
 	 *
-	 * 註冊時機：wp_loaded hook
-	 * - 確保 WordPress 初始化完成
-	 * - 確保用戶已認證
-	 * - 確保所有 hooks 都可用
+	 * 註冊時機：wp_abilities_api_init hook
 	 *
 	 * @return void
 	 */
@@ -43,12 +40,24 @@ class AI_Abilities {
 		wp_register_ability(
 			'sgoplus/generate-description',
 			array(
-				'label' => __( 'Generate File Description', 'sgoplus-file-share' ),
-				'description' => __( 'Automatically generate AI-powered file descriptions using WordPress 7.0 AI Connectors.', 'sgoplus-file-share' ),
-				'capability' => 'edit_posts',
-				'context' => array( 'post', 'media' ),
-				'supported_contexts' => array(
+				'label'               => __( 'Generate File Description', 'sgoplus-file-share' ),
+				'description'         => __( 'Automatically generate AI-powered file descriptions using WordPress 7.0 AI Connectors.', 'sgoplus-file-share' ),
+				'capability'          => 'edit_posts',
+				'context'             => array( 'post', 'media' ),
+				'supported_contexts'  => array(
 					'sgoplus_fs_file',
+				),
+				'execute_callback'    => array( $this, 'execute_generate_description' ),
+				'permission_callback' => array( $this, 'permission_generate_description' ),
+				'input_schema'        => array(
+					'type'       => 'object',
+					'properties' => array(
+						'post_id' => array(
+							'type'        => 'integer',
+							'description' => __( 'The ID of the file post', 'sgoplus-file-share' ),
+						),
+					),
+					'required'   => array( 'post_id' ),
 				),
 			)
 		);
@@ -57,12 +66,24 @@ class AI_Abilities {
 		wp_register_ability(
 			'sgoplus/classify-file',
 			array(
-				'label' => __( 'Classify File', 'sgoplus-file-share' ),
-				'description' => __( 'Suggest classification tags for files using AI analysis.', 'sgoplus-file-share' ),
-				'capability' => 'edit_posts',
-				'context' => array( 'post', 'media' ),
-				'supported_contexts' => array(
+				'label'               => __( 'Classify File', 'sgoplus-file-share' ),
+				'description'         => __( 'Suggest classification tags for files using AI analysis.', 'sgoplus-file-share' ),
+				'capability'          => 'edit_posts',
+				'context'             => array( 'post', 'media' ),
+				'supported_contexts'  => array(
 					'sgoplus_fs_file',
+				),
+				'execute_callback'    => array( $this, 'execute_classify_file' ),
+				'permission_callback' => array( $this, 'permission_classify_file' ),
+				'input_schema'        => array(
+					'type'       => 'object',
+					'properties' => array(
+						'post_id' => array(
+							'type'        => 'integer',
+							'description' => __( 'The ID of the file post', 'sgoplus-file-share' ),
+						),
+					),
+					'required'   => array( 'post_id' ),
 				),
 			)
 		);
@@ -71,15 +92,115 @@ class AI_Abilities {
 		wp_register_ability(
 			'sgoplus/enhance-search',
 			array(
-				'label' => __( 'Enhance Search', 'sgoplus-file-share' ),
-				'description' => __( 'Expand search queries with semantically related keywords.', 'sgoplus-file-share' ),
-				'capability' => 'read',
-				'context' => array( 'post', 'rest' ),
-				'supported_contexts' => array(
+				'label'               => __( 'Enhance Search', 'sgoplus-file-share' ),
+				'description'         => __( 'Expand search queries with semantically related keywords.', 'sgoplus-file-share' ),
+				'capability'          => 'read',
+				'context'             => array( 'post', 'rest' ),
+				'supported_contexts'  => array(
 					'search',
+				),
+				'execute_callback'    => array( $this, 'execute_enhance_search' ),
+				'permission_callback' => array( $this, 'permission_enhance_search' ),
+				'input_schema'        => array(
+					'type'       => 'object',
+					'properties' => array(
+						'query' => array(
+							'type'        => 'string',
+							'description' => __( 'The search query to enhance', 'sgoplus-file-share' ),
+						),
+					),
+					'required'   => array( 'query' ),
 				),
 			)
 		);
+	}
+
+	/**
+	 * Execute callback for generate-description ability.
+	 *
+	 * @param array $args
+	 * @return array|\WP_Error
+	 */
+	public function execute_generate_description( array $args ) {
+		$post_id = intval( $args['post_id'] );
+		$features = new AI_Features();
+		$result = $features->generate_description( $post_id );
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		return array(
+			'description' => $result,
+		);
+	}
+
+	/**
+	 * Permission callback for generate-description ability.
+	 *
+	 * @param array $args
+	 * @return bool
+	 */
+	public function permission_generate_description( array $args ): bool {
+		$post_id = intval( $args['post_id'] );
+		return $this->can_generate_description( $post_id );
+	}
+
+	/**
+	 * Execute callback for classify-file ability.
+	 *
+	 * @param array $args
+	 * @return array|\WP_Error
+	 */
+	public function execute_classify_file( array $args ) {
+		$post_id = intval( $args['post_id'] );
+		$features = new AI_Features();
+		$result = $features->classify_file( $post_id );
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Permission callback for classify-file ability.
+	 *
+	 * @param array $args
+	 * @return bool
+	 */
+	public function permission_classify_file( array $args ): bool {
+		$post_id = intval( $args['post_id'] );
+		return $this->can_classify_file( $post_id );
+	}
+
+	/**
+	 * Execute callback for enhance-search ability.
+	 *
+	 * @param array $args
+	 * @return array|\WP_Error
+	 */
+	public function execute_enhance_search( array $args ) {
+		$query = sanitize_text_field( $args['query'] );
+		$features = new AI_Features();
+		$result = $features->enhance_search_query( $query );
+
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Permission callback for enhance-search ability.
+	 *
+	 * @param array $args
+	 * @return bool
+	 */
+	public function permission_enhance_search( array $args ): bool {
+		return $this->can_enhance_search();
 	}
 
 	/**

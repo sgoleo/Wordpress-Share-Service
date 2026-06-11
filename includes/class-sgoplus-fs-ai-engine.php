@@ -76,7 +76,23 @@ class AI_Engine {
 				return $this->handle_error( $result );
 			}
 
-			return $result;
+			// 提取生成的文本
+			$text = '';
+			foreach ( $result->toMessage()->getParts() as $part ) {
+				if ( $part->isText() ) {
+					$text .= $part->getText();
+				}
+			}
+
+			// 記錄 token 用量
+			$token_usage = $result->getTokenUsage();
+			$provider_meta = $result->getProviderMetadata();
+			$provider = isset( $provider_meta['id'] ) ? $provider_meta['id'] : '';
+			if ( $token_usage && $provider ) {
+				$this->log_usage( $provider, $token_usage->input, $token_usage->output );
+			}
+
+			return $text;
 
 		} catch ( \Exception $e ) {
 			$error = new \WP_Error(
@@ -204,13 +220,14 @@ class AI_Engine {
 	 * @return bool
 	 */
 	private function check_connectors_available(): bool {
-		if ( ! function_exists( 'wp_get_connectors' ) ) {
+		if ( ! function_exists( 'wp_ai_client_prompt' ) ) {
 			return false;
 		}
 
 		try {
-			$connectors = wp_get_connectors();
-			return ! empty( $connectors );
+			// Check if text generation is supported by configured/active connectors
+			$builder = wp_ai_client_prompt( 'test' );
+			return $builder->is_supported_for_text_generation();
 		} catch ( \Exception $e ) {
 			return false;
 		}

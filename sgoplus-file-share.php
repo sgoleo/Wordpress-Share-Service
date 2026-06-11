@@ -56,6 +56,11 @@ if ( ! function_exists( 'sgoplus_fs_is_pro_active' ) ) {
 register_activation_hook( __FILE__, array( 'SGOplus\File_Share\Activator', 'activate' ) );
 
 /**
+ * Deactivation Hook — use the fully-qualified class name as a string literal.
+ */
+register_deactivation_hook( __FILE__, array( 'SGOplus\File_Share\Activator', 'deactivate' ) );
+
+/**
  * Plugin Initialization — hooked to WordPress 'init'.
  */
 add_action( 'init', 'sgoplus_fs_init' );

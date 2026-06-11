@@ -65,4 +65,8 @@ class Activator {
 		dbDelta( $ai_cache_sql );
 		dbDelta( $ai_usage_sql );
 	}
+
+	public static function deactivate() {
+		wp_clear_scheduled_hook( 'sgoplus_ai_cleanup_expired_cache' );
+	}
 }
